@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>माहिती मिळण्याबाबतचा अर्ज — जोडपत्र अ, नियम ३(१)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   GLOBAL
+═══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{background:#c8cdd6;}
+body{
+  font-family:'Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif;
+  font-size:14px;color:#111;
+  padding:20px 10px 60px;
+}
+
+/* ── SCREEN TOOLBAR ── */
+.toolbar{
+  max-width:720px;margin:0 auto 10px;
+  display:flex;gap:8px;justify-content:flex-end;
+}
+.btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  border:none;border-radius:6px;padding:7px 16px;cursor:pointer;
+  color:#fff;background:#1a2740;
+}
+.btn:hover{background:#0f1b30;}
+.btn.ghost{background:#fff;color:#1a2740;border:1px solid #9aa6bd;}
+.btn.ghost:hover{background:#eef2f9;}
+
+/* ═══════════════════════════════════════════
+   PAPER SHEET  — A4 proportions on screen
+═══════════════════════════════════════════ */
+.sheet{
+  max-width:720px;margin:0 auto;
+  background:#fff;
+  /* left padding 25mm equiv for file binding */
+  padding:28px 28px 24px 40px;
+  border-radius:3px;
+  box-shadow:0 6px 28px rgba(0,0,0,.2);
+  position:relative;
+}
+
+/* ── STAMP BOX — float right so text NATURALLY wraps around it ── */
+.stamp-wrap{
+  float:right;
+  margin:0 0 8px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:100px;
+}
+.stamp-label{font-size:9px;font-weight:600;color:#333;text-align:center;
+  line-height:1.3;width:100px;}
+.stamp-box{
+  width:94px;height:94px;
+  border:2px solid #333;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;color:#777;text-align:center;line-height:1.5;
+}
+
+/* ── HEADER ── */
+header{text-align:center;margin-bottom:8px;/* float clears the stamp */}
+header .annex{font-size:13px;font-weight:600;color:#333;letter-spacing:.2px;}
+header h1{font-size:17px;font-weight:700;margin:3px 0 2px;color:#111;}
+header .act{font-size:12.5px;color:#333;}
+.hline{border:none;border-top:2px solid #111;margin:8px 0 10px;}
+
+/* ── FIELD ROWS — label + underline input ── */
+.frow{display:flex;align-items:flex-end;margin-bottom:7px;gap:6px;}
+.frow .lbl{white-space:nowrap;font-size:14px;font-weight:600;flex-shrink:0;}
+.frow .val{flex:1;border:none;border-bottom:1.3px solid #444;
+  font-family:inherit;font-size:14px;color:#111;
+  background:transparent;outline:none;padding:1px 3px;min-width:0;}
+.frow .val:focus{border-bottom-color:#1a2740;background:#f0f4ff;}
+
+/* multi-line address */
+.addr-row{display:flex;align-items:flex-start;gap:6px;margin-bottom:7px;}
+.addr-row .lbl{white-space:nowrap;font-size:14px;font-weight:600;flex-shrink:0;padding-top:3px;}
+.addr-ta{flex:1;border:none;border-bottom:1.3px solid #444;
+  font-family:inherit;font-size:14px;color:#111;
+  background:transparent;outline:none;padding:1px 3px;resize:none;
+  overflow:hidden;line-height:1.55;}
+.addr-ta:focus{border-bottom-color:#1a2740;background:#f0f4ff;}
+
+/* underline-only second line continuation */
+.cont-line{
+  border:none;border-bottom:1.3px solid #444;
+  width:100%;display:block;height:20px;margin-bottom:7px;
+}
+
+/* ── SECTION 3 BOX ── */
+.sec3{
+  border:1.4px solid #333;
+  margin:8px 0 8px;
+}
+.sec3-head{
+  background:#111;color:#fff;
+  font-size:13.5px;font-weight:700;
+  padding:5px 12px;
+}
+.sec3-row{
+  display:flex;
+  border-top:1px solid #bbb;
+}
+.sec3-row:first-of-type{border-top:none;}
+.sec3-tag{
+  flex:0 0 56px;
+  background:#f0f2f5;
+  border-right:1px solid #bbb;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:8px 4px;
+  font-size:13px;font-weight:700;color:#333;
+}
+.sec3-body{flex:1;padding:7px 12px;}
+
+/* inline label + input */
+.inline-row{display:flex;align-items:flex-end;gap:6px;}
+.inline-row .lbl{white-space:nowrap;font-size:13.5px;font-weight:600;flex-shrink:0;}
+.inline-inp{
+  flex:1;border:none;border-bottom:1.3px solid #444;
+  font-family:inherit;font-size:13.5px;color:#111;
+  background:transparent;outline:none;padding:1px 3px;min-width:0;
+}
+.inline-inp:focus{border-bottom-color:#1a2740;background:#f0f4ff;}
+
+/* description — multiple lines */
+.desc-ta{
+  width:100%;border:none;border-bottom:1.3px solid #444;
+  font-family:inherit;font-size:13.5px;color:#111;
+  background:transparent;outline:none;padding:1px 3px;
+  resize:none;overflow:hidden;line-height:1.65;
+  margin-top:3px;
+}
+.desc-ta:focus{border-bottom-color:#1a2740;background:#f0f4ff;}
+
+/* extra underlines for blank space in print */
+.blank-lines .bl{
+  display:block;border-bottom:1.3px solid #999;
+  height:22px;margin-bottom:0;
+}
+
+/* ── DATE RANGE ── */
+.date-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.date-row .dlbl{font-size:13px;font-weight:600;white-space:nowrap;}
+.date-input{
+  width:115px;border:none;border-bottom:1.3px solid #444;
+  font-family:inherit;font-size:13px;color:#111;
+  background:transparent;outline:none;padding:1px 4px;text-align:center;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23555' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M3 9h18M8 2v4M16 2v4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;padding-right:20px;
+}
+.date-input:focus{border-bottom-color:#1a2740;background-color:#f0f4ff;background-position:right 4px center;}
+
+/* ── CHECKBOX OPTIONS ── */
+.cbopts{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:4px;}
+.cbopt{display:flex;align-items:center;gap:5px;font-size:13.5px;cursor:pointer;}
+.cbopt input{width:14px;height:14px;cursor:pointer;accent-color:#1a2740;margin:0;}
+.note-sm{font-size:11px;color:#666;margin-top:3px;line-height:1.4;}
+
+/* ── FIELD 4 ── */
+.f4row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;}
+.f4row .lbl{font-size:14px;font-weight:600;white-space:nowrap;}
+
+/* ── FOOTER ── */
+.footrule{border:none;border-top:1.3px solid #555;margin:10px 0 8px;}
+.foot{display:flex;align-items:flex-end;gap:12px;}
+.foot-col{flex:1;display:flex;flex-direction:column;gap:5px;}
+.foot-col .frow{margin-bottom:0;}
+/* footer grid — label + value aligned perfectly in both screen and print */
+.foot-grid{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  row-gap:6px;column-gap:6px;
+  align-items:end;
+}
+.foot-lbl{font-size:14px;font-weight:600;white-space:nowrap;line-height:1.6;}
+.foot-val{border-bottom:1.3px solid #444;font-family:inherit;font-size:14px;
+  color:#111;background:transparent;outline:none;padding:1px 3px;width:100%;}
+.foot-val:focus{border-bottom-color:#1a2740;background:#f0f4ff;}
+.foot-dp-wrap{position:relative;}
+.sign-col{flex:0 0 180px;text-align:center;}
+.sign-line{border-top:1.3px solid #333;margin-bottom:4px;margin-top:24px;}
+.sign-lbl{font-size:13px;font-weight:600;}
+.sig-name{font-size:11.5px;color:#444;font-style:italic;margin-top:3px;min-height:16px;}
+
+/* ── PINCODE HELPER (screen only) ── */
+.pin-helper{
+  background:#eef6ff;border:1px solid #90caf9;border-radius:6px;
+  padding:8px 12px;margin:6px 0 4px;font-size:12.5px;
+}
+.pin-helper .ph-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pin-helper .ph-row .lbl{font-size:12.5px;font-weight:600;white-space:nowrap;}
+.pin-inp{
+  width:95px;border:1px solid #90caf9;border-radius:5px;
+  font-family:inherit;font-size:13px;color:#111;
+  padding:4px 7px;background:#fff;outline:none;
+}
+.pin-inp:focus{border-color:#1565c0;}
+.pinstatus{font-size:11px;min-height:13px;}
+.pinstatus.ok{color:#1d7a47;}.pinstatus.err{color:#c62828;}.pinstatus.load{color:#555;}
+.geo-row{display:flex;gap:8px;margin-top:5px;flex-wrap:wrap;}
+.geo-row .gc{display:flex;flex-direction:column;gap:2px;flex:1;min-width:90px;}
+.geo-row .gc .gl{font-size:11px;font-weight:600;color:#333;}
+.geo-row .gc input{
+  border:none;border-bottom:1.3px solid #444;font-family:inherit;
+  font-size:13px;color:#111;background:transparent;outline:none;padding:1px 3px;
+  width:100%;
+}
+/* village combo */
+.combo{position:relative;}
+.clist{position:absolute;z-index:50;top:calc(100% + 2px);left:0;min-width:180px;
+  background:#fff;border:1px solid #bbb;border-radius:7px;
+  box-shadow:0 6px 18px rgba(0,0,0,.15);max-height:180px;overflow:auto;display:none;}
+.clist.open{display:block;}
+.ci{padding:6px 10px;font-size:13px;cursor:pointer;}
+.ci:hover{background:#eef4ff;}
+
+/* ── CALENDAR ── */
+.cal{position:absolute;z-index:60;background:#fff;border:1px solid #bbb;
+  border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.18);padding:9px;
+  width:240px;display:none;}
+.cal.open{display:block;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;}
+.cal-head select{padding:3px 4px;font-size:11.5px;border:1px solid #ccc;border-radius:4px;}
+.cnav{border:none;background:#eee;width:24px;height:24px;border-radius:5px;cursor:pointer;font-size:13px;}
+.cnav:hover{background:#1a2740;color:#fff;}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;}
+.cdow{font-size:10px;font-weight:700;color:#888;text-align:center;padding:2px 0;}
+.cday{text-align:center;font-size:11.5px;padding:5px 0;border-radius:4px;cursor:pointer;color:#111;}
+.cday:hover{background:#eef4ff;}.cday.empty{cursor:default;}
+.cday.today{outline:1.5px solid #b8860b;}.cday.sel{background:#1a2740;color:#fff;font-weight:700;}
+.cfooter{display:flex;justify-content:space-between;margin-top:5px;}
+.cfooter button{font-size:11px;border:none;background:none;color:#1a2740;
+  cursor:pointer;font-weight:600;padding:2px 5px;border-radius:4px;}
+.cfooter button:hover{background:#eee;}
+
+/* ── CREDIT ── */
+.credit{max-width:720px;margin:10px auto 0;text-align:center;font-size:11px;color:#aaa;}
+
+/* ═══════════════════════════════════════════
+   PRINT STYLES  —  A4, left margin 25mm
+═══════════════════════════════════════════ */
+@page{size:A4 portrait;margin:12mm 12mm 12mm 28mm;}
+@media print{
+  html{background:#fff;}
+  body{background:#fff;padding:0;margin:0;font-size:13px;}
+  .toolbar,.pin-helper,.pinstatus,.cal,.clist,.credit{display:none!important;}
+  input::placeholder,textarea::placeholder{color:transparent!important;opacity:0!important;}
+
+  .sheet{
+    max-width:none;margin:0;padding:6pt 10pt 8pt 10pt;
+    box-shadow:none;border-radius:0;border:1.4px solid #000;
+    position:relative;
+  }
+
+  /* stamp box — float:right in print */
+  .stamp-wrap{float:right;margin:0 0 6pt 10pt;width:76pt;}
+  .stamp-box{width:72pt;height:72pt;border:1.5px solid #000;font-size:7.5pt;}
+  .stamp-label{font-size:7.5pt;width:76pt;}
+
+  /* header — no padding-right needed, stamp is float:right */
+  header{}
+  header .annex{font-size:11pt;font-weight:700;color:#000;}
+  header h1{font-size:14pt;font-weight:700;color:#000;margin:2pt 0;}
+  header .act{font-size:10.5pt;color:#000;}
+  .hline{border-top:1.5px solid #000;margin:5pt 0 7pt;}
+
+  /* fields */
+  .frow{margin-bottom:5pt;}
+  .frow .lbl{font-size:11pt;font-weight:700;}
+  .frow .val,.inline-inp{
+    font-size:11pt;color:#000!important;-webkit-text-fill-color:#000!important;
+    border-bottom:0.8px solid #444!important;background:transparent!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .addr-row .lbl{font-size:11pt;font-weight:700;}
+  .addr-ta,.desc-ta{
+    font-size:11pt;color:#000!important;-webkit-text-fill-color:#000!important;
+    border-bottom:0.8px solid #444!important;background:transparent!important;
+    resize:none!important;overflow:hidden!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .addr-ta::-webkit-resizer,.desc-ta::-webkit-resizer{display:none!important;}
+  .addr-ta::-webkit-scrollbar,.desc-ta::-webkit-scrollbar{display:none!important;}
+  .cont-line{border-bottom:0.8px solid #999!important;height:16pt;}
+
+  .sec3{border:1.2px solid #000;margin:4pt 0;}
+  .sec3-head{padding:3pt 8pt;font-size:11pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sec3-tag{flex-basis:44px;padding:6pt 3pt;font-size:10.5pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sec3-body{padding:4pt 10pt;}
+  .sec3-row{border-top:0.8px solid #ccc;}
+
+  .inline-row .lbl{font-size:11pt;font-weight:700;}
+
+  /* date */
+  .date-row .dlbl{font-size:10.5pt;font-weight:700;}
+  .date-input{
+    font-size:10.5pt;color:#000!important;-webkit-text-fill-color:#000!important;
+    border-bottom:0.8px solid #444!important;background:transparent!important;
+    background-image:none!important;padding-right:4pt!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  /* blank lines */
+  .blank-lines .bl{height:16pt;border-bottom:0.8px solid #999!important;}
+
+  /* checkboxes */
+  .cbopts{gap:3pt 14pt;}
+  .cbopt{font-size:10.5pt;}
+  .cbopt input{width:11px;height:11px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .note-sm{font-size:8.5pt;}
+
+  /* field 4 */
+  .f4row .lbl{font-size:11pt;font-weight:700;}
+  .f4row .cbopt{font-size:10.5pt;}
+
+  /* geo-row — visible in print */
+  .geo-row{display:flex;gap:6pt;margin:3pt 0 5pt;flex-wrap:nowrap;}
+  .geo-row .gc{flex:1;}
+  .geo-row .gc .gl{font-size:8.5pt;font-weight:700;color:#000;display:block;margin-bottom:1pt;}
+  .geo-row .gc input{
+    font-size:10pt;color:#000!important;-webkit-text-fill-color:#000!important;
+    border:none!important;border-bottom:0.8px solid #444!important;
+    background:transparent!important;width:100%;padding:1pt 2pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+
+  /* footer */
+  .footrule{border-top:1px solid #333!important;margin:6pt 0 5pt;}
+  /* foot-grid: exact fixed-width label column so ठिकाण and दिनांक align */
+  .foot-grid{
+    display:grid!important;
+    grid-template-columns:52pt 1fr!important;
+    row-gap:5pt!important;column-gap:4pt!important;
+    align-items:end!important;
+  }
+  .foot-lbl{font-size:11pt!important;font-weight:700!important;white-space:nowrap;line-height:1.5;}
+  .foot-val{
+    font-size:11pt!important;color:#000!important;-webkit-text-fill-color:#000!important;
+    border-bottom:0.8px solid #444!important;background:transparent!important;
+    width:100%!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .foot-dp-wrap{position:relative;}
+  .foot-dp-wrap .date-input{
+    font-size:11pt!important;color:#000!important;-webkit-text-fill-color:#000!important;
+    border-bottom:0.8px solid #444!important;background:transparent!important;
+    background-image:none!important;width:100%!important;padding-right:0!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sign-col{flex-basis:145pt;}
+  .sign-line{border-top:1px solid #000!important;margin-top:18pt;}
+  .sign-lbl{font-size:10.5pt;}
+  .sig-name{font-size:9.5pt;}
+
+  .sec3,.foot,.frow,.f4row{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOOLBAR (screen only) -->
+<div class="toolbar">
+  <button class="btn ghost" onclick="clearForm()">🗑 रिकामे करा</button>
+  <button class="btn" onclick="window.print()">🖨️ Print / PDF</button>
+</div>
+
+<div class="sheet" id="sheet">
+
+  <!-- STAMP BOX — float:right BEFORE header so all content wraps naturally -->
+  <div class="stamp-wrap">
+    <div class="stamp-label">न्यायालय शुल्क<br>तिकीट</div>
+    <div class="stamp-box">येथे तिकीट<br>लावा</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="annex">जोडपत्र &nbsp;"अ" &nbsp;— &nbsp;नियम &nbsp;३(१)</div>
+    <h1>माहिती मिळण्याबाबतचा अर्ज</h1>
+    <div class="act">(माहितीचा अधिकार अधिनियम, २००५ अन्वये)</div>
+  </header>
+  <hr class="hline">
+
+  <!-- प्रति -->
+  <div class="frow" style="margin-bottom:4px;">
+    <span class="lbl">प्रति,</span>
+  </div>
+  <div class="frow" style="margin-bottom:4px;">
+    <span class="lbl" style="white-space:nowrap;">जन माहिती अधिकारी तथा</span>
+    <input type="text" class="val" name="pio_line1" placeholder="कार्यालय / विभागाचे नाव">
+  </div>
+  <div class="frow" style="margin-bottom:10px;">
+    <input type="text" class="val" name="pio_line2" placeholder="कार्यालयाचा पत्ता">
+  </div>
+
+  <!-- 1. Name — float stamp above means this row naturally stops before stamp -->
+  <div class="frow">
+    <span class="lbl">१.&nbsp; अर्जदाराचे संपूर्ण नांव &nbsp;:-</span>
+    <input type="text" class="val" name="applicant_name" id="applicant_name"
+      placeholder="पूर्ण नाव">
+  </div>
+
+  <!-- 2. Address -->
+  <div class="addr-row">
+    <span class="lbl">२.&nbsp; पत्ता &nbsp;:- &nbsp;रा.</span>
+    <textarea class="addr-ta" name="addr" rows="2" style="min-height:42px;"
+      placeholder="घर नं., रस्ता, मोहल्ला, गाव/शहर"></textarea>
+  </div>
+
+  <!-- Pincode input row — screen only (hidden in print) -->
+  <div class="pin-helper">
+    <div class="ph-row">
+      <span class="lbl">Pincode :-</span>
+      <input type="tel" class="pin-inp" id="pincode" maxlength="6" inputmode="numeric" placeholder="431401">
+      <span class="pinstatus" id="pinStatus"></span>
+    </div>
+  </div>
+
+  <!-- Geo fields — VISIBLE in BOTH screen and print -->
+  <div class="geo-row">
+    <div class="gc">
+      <span class="gl">गाव / पोस्ट</span>
+      <div class="combo" id="villageCombo">
+        <input type="text" id="village" name="village_display" autocomplete="off" placeholder="गाव">
+        <div class="clist" id="villageList"></div>
+      </div>
+    </div>
+    <div class="gc">
+      <span class="gl">तालुका</span>
+      <input type="text" id="taluka" name="taluka_display" placeholder="तालुका">
+    </div>
+    <div class="gc">
+      <span class="gl">जिल्हा</span>
+      <input type="text" id="district" name="district_display" placeholder="जिल्हा">
+    </div>
+    <div class="gc">
+      <span class="gl">राज्य</span>
+      <input type="text" id="state" name="state_display" value="महाराष्ट्र">
+    </div>
+  </div>
+
+  <!-- 3. Section -->
+  <div class="sec3">
+    <div class="sec3-head">३.&nbsp; आवश्यक असलेल्या माहितीचा तपशील</div>
+
+    <!-- (एक) Subject -->
+    <div class="sec3-row">
+      <div class="sec3-tag">(एक)</div>
+      <div class="sec3-body">
+        <div class="inline-row">
+          <span class="lbl">माहितीचा विषय &nbsp;:-</span>
+          <input type="text" class="inline-inp" name="subject" placeholder="माहितीचा विषय थोडक्यात लिहा">
+        </div>
+      </div>
+    </div>
+
+    <!-- (दोन) Period -->
+    <div class="sec3-row">
+      <div class="sec3-tag">(दोन)</div>
+      <div class="sec3-body">
+        <div class="date-row">
+          <span class="dlbl">माहितीशी संबंधित कालावधी &nbsp;:- &nbsp;दिनांक</span>
+          <div style="position:relative;" data-dp>
+            <input type="text" class="date-input" name="period_from" readonly placeholder="dd/mm/yyyy">
+          </div>
+          <span class="dlbl">ते</span>
+          <div style="position:relative;" data-dp>
+            <input type="text" class="date-input" name="period_to" readonly placeholder="dd/mm/yyyy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- (तीन) Description -->
+    <div class="sec3-row">
+      <div class="sec3-tag">(तीन)</div>
+      <div class="sec3-body">
+        <div class="inline-row" style="margin-bottom:4px;">
+          <span class="lbl">आवश्यक असलेल्या माहितीचे वर्णन &nbsp;:-</span>
+        </div>
+        <textarea class="desc-ta" name="description" rows="6" style="min-height:110px;"
+          placeholder="येथे आवश्यक माहितीचे सविस्तर वर्णन लिहा..."></textarea>
+      </div>
+    </div>
+
+    <!-- (चार) Delivery mode -->
+    <div class="sec3-row">
+      <div class="sec3-tag">(चार)</div>
+      <div class="sec3-body">
+        <span class="lbl" style="font-size:13.5px;">माहिती टपालाद्वारे किंवा व्यक्तिशः आवश्यक आहे किंवा कसे &nbsp;:-</span>
+        <div class="cbopts" style="margin-top:5px;">
+          <label class="cbopt"><input type="checkbox" name="delivery" value="vyaktishah"> व्यक्तिशः</label>
+          <label class="cbopt"><input type="checkbox" name="delivery" value="tapal"> टपालाद्वारे</label>
+        </div>
+        <div class="note-sm">(प्रत्यक्ष टपाल खर्च अतिरिक्त शुल्कामध्ये समाविष्ट केला जाईल.)</div>
+      </div>
+    </div>
+
+    <!-- (पाच) Post type -->
+    <div class="sec3-row">
+      <div class="sec3-tag">(पाच)</div>
+      <div class="sec3-body">
+        <span class="lbl" style="font-size:13.5px;">टपालाद्वारे असेल त्याबाबतीत &nbsp;:-</span>
+        <div class="cbopts" style="margin-top:5px;">
+          <label class="cbopt"><input type="checkbox" name="posttype" value="samanya"> सर्वसाधारण</label>
+          <label class="cbopt"><input type="checkbox" name="posttype" value="nondni"> नोंदणीकृत</label>
+          <label class="cbopt"><input type="checkbox" name="posttype" value="speed"> वेगाने (स्पीड पोस्ट)</label>
+          <label class="cbopt"><input type="checkbox" name="posttype" value="lifafa"> लिफाफ्यात व विना पोस्टद्वारे</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BPL -->
+  <div class="f4row">
+    <span class="lbl">४.&nbsp; अर्जदार दारिद्र्य रेषेखालील व्यक्ती आहे काय &nbsp;:-</span>
+    <label class="cbopt"><input type="checkbox" name="bpl" value="nahi" id="bpl-no" checked> नाही</label>
+    <label class="cbopt"><input type="checkbox" name="bpl" value="hoy" id="bpl-yes"> होय</label>
+  </div>
+  <div id="bpl-note" style="font-size:11.5px;color:#c62828;display:none;margin-bottom:6px;">
+    (दारिद्र्य रेषेखालील प्रमाणपत्राची प्रत जोडावी.)
+  </div>
+
+  <hr class="footrule">
+
+  <!-- FOOTER -->
+  <!-- Footer: ठिकाण + दिनांक stacked with SAME label width so values align -->
+  <div class="foot">
+    <div class="foot-col">
+      <!-- grid: fixed label col + value col so both rows align perfectly -->
+      <div class="foot-grid">
+        <span class="lbl foot-lbl">ठिकाण &nbsp;:-</span>
+        <input type="text" class="val foot-val" name="place" id="place" value="परभणी" placeholder="परभणी">
+        <span class="lbl foot-lbl">दिनांक &nbsp;:-</span>
+        <div class="foot-dp-wrap" data-dp>
+          <input type="text" class="date-input" name="form_date" id="form_date"
+            readonly placeholder="dd/mm/yyyy">
+        </div>
+      </div>
+    </div>
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      <div class="sign-lbl">अर्जदाराची स्वाक्षरी</div>
+      <div class="sig-name" id="sig-name">&nbsp;</div>
+    </div>
+  </div>
+
+</div><!-- .sheet -->
+
+<div class="credit">Created by Shaikh Irshad Parbhani</div>
+
+<script>
+/* ═══════════════════════════
+   CUSTOM DATE PICKER
+═══════════════════════════ */
+(function(){
+  const MN=['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून',
+            'जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+  const DW=['र','सो','मं','बु','गु','शु','श'];
+  const p=n=>String(n).padStart(2,'0');
+  const dps=[];
+  function closeAll(){dps.forEach(d=>d._close&&d._close());}
+
+  document.querySelectorAll('[data-dp]').forEach(wrap=>{
+    const inp=wrap.querySelector('input');
+    const cal=document.createElement('div');cal.className='cal';wrap.appendChild(cal);
+    let view=new Date(),sel=null;
+
+    function build(){
+      const y=view.getFullYear(),m=view.getMonth(),td=new Date();
+      let ys='';for(let y2=1975;y2<=td.getFullYear()+2;y2++)
+        ys+=`<option${y2===y?' selected':''}>${y2}</option>`;
+      const ms=MN.map((n,i)=>`<option value="${i}"${i===m?' selected':''}>${n}</option>`).join('');
+      let h=`<div class="cal-head"><button type="button" class="cnav" data-n="-1">‹</button>
+        <select class="cm">${ms}</select><select class="cy">${ys}</select>
+        <button type="button" class="cnav" data-n="1">›</button></div><div class="cgrid">`;
+      DW.forEach(d=>h+=`<div class="cdow">${d}</div>`);
+      const fd=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+      for(let i=0;i<fd;i++)h+=`<div class="cday empty"></div>`;
+      for(let d=1;d<=days;d++){
+        const iT=td.getFullYear()===y&&td.getMonth()===m&&td.getDate()===d;
+        const iS=sel&&sel.getFullYear()===y&&sel.getMonth()===m&&sel.getDate()===d;
+        h+=`<div class="cday${iT?' today':''}${iS?' sel':''}" data-d="${d}">${d}</div>`;
+      }
+      h+=`</div><div class="cfooter"><button data-a="today">आज</button>
+        <button data-a="clear">साफ</button></div>`;
+      cal.innerHTML=h;
+    }
+    function open(){closeAll();build();cal.classList.add('open');}
+    function close(){cal.classList.remove('open');}
+    wrap._close=close;dps.push(wrap);
+    function setD(dt){sel=dt;inp.value=dt?`${p(dt.getDate())}/${p(dt.getMonth()+1)}/${dt.getFullYear()}`:''}
+    inp.addEventListener('click',e=>{e.stopPropagation();cal.classList.contains('open')?close():open();});
+    cal.addEventListener('click',e=>{
+      e.stopPropagation();
+      const n=e.target.closest('[data-n]');if(n){view=new Date(view.getFullYear(),view.getMonth()+parseInt(n.dataset.n),1);build();return;}
+      const d=e.target.closest('.cday:not(.empty)');if(d){setD(new Date(view.getFullYear(),view.getMonth(),+d.dataset.d));close();return;}
+      const a=e.target.closest('[data-a]');if(a){a.dataset.a==='today'?(()=>{const t=new Date();view=new Date(t);setD(t);close();})():(setD(null),close());}
+    });
+    cal.addEventListener('change',e=>{
+      if(e.target.classList.contains('cm'))view=new Date(view.getFullYear(),+e.target.value,1);
+      if(e.target.classList.contains('cy'))view=new Date(+e.target.value,view.getMonth(),1);
+      build();
+    });
+  });
+  document.addEventListener('click',closeAll);
+
+  /* pre-fill today */
+  const fd=document.getElementById('form_date');
+  if(fd){const t=new Date();fd.value=`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()}`;}
+})();
+
+/* ═══════════════════════════
+   PINCODE + GOOGLE INPUTTOOLS
+   Same API as original form
+═══════════════════════════ */
+(function(){
+  const pin=document.getElementById('pincode');
+  const st=document.getElementById('pinStatus');
+  const vI=document.getElementById('village');
+  const vL=document.getElementById('villageList');
+  const tI=document.getElementById('taluka');
+  const dI=document.getElementById('district');
+  const sI=document.getElementById('state');
+  const pl=document.getElementById('place');
+  let reqId=0,vopts=[];
+
+  /* local dictionary — fast path */
+  const D={
+    'maharashtra':'महाराष्ट्र','parbhani':'परभणी','nanded':'नांदेड',
+    'hingoli':'हिंगोली','latur':'लातूर','osmanabad':'धाराशिव','dharashiv':'धाराशिव',
+    'jalna':'जालना','aurangabad':'छत्रपती संभाजीनगर','sambhajinagar':'छत्रपती संभाजीनगर',
+    'beed':'बीड','bid':'बीड','akola':'अकोला','amravati':'अमरावती',
+    'nagpur':'नागपूर','pune':'पुणे','nashik':'नाशिक','kolhapur':'कोल्हापूर',
+    'solapur':'सोलापूर','mumbai':'मुंबई','thane':'ठाणे','dhule':'धुळे',
+    'jalgaon':'जळगाव','ahmednagar':'अहमदनगर','wardha':'वर्धा','yavatmal':'यवतमाळ',
+    'chandrapur':'चंद्रपूर','gadchiroli':'गडचिरोली','gondia':'गोंदिया',
+    'bhandara':'भंडारा','buldhana':'बुलढाणा','washim':'वाशिम',
+    'nandurbar':'नंदुरबार','raigad':'रायगड','ratnagiri':'रत्नागिरी',
+    'sindhudurg':'सिंधुदुर्ग','sangli':'सांगली','satara':'सातारा',
+    'palghar':'पालघर',
+    /* Parbhani talukas */
+    'jintur':'जिंतूर','selu':'सेलू','sailu':'सेलू','pathri':'पाथरी',
+    'manwath':'मानवत','purna':'पूर्णा','gangakhed':'गंगाखेड',
+    'sonpeth':'सोनपेठ','palam':'पालम','basmath':'बसमत','basmat':'बसमत',
+  };
+
+  /* Google InputTools cache */
+  const gc={};
+  async function gtr(word){
+    const k=word.toLowerCase().replace(/[^a-z]/g,'');
+    if(!k)return '';
+    if(D[k])return D[k];
+    if(gc[k])return gc[k];
+    try{
+      const r=await fetch('https://inputtools.google.com/request?text='+encodeURIComponent(k)+'&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8');
+      const j=await r.json();
+      if(j&&j[0]==='SUCCESS'&&j[1]&&j[1][0]&&j[1][0][1]&&j[1][0][1][0]){
+        gc[k]=j[1][0][1][0];return gc[k];
+      }
+    }catch(e){}
+    gc[k]=k;return k;
+  }
+
+  async function gtrPhrase(name){
+    const clean=name.replace(/\s*[\(\[]\s*(b\.?o\.?|s\.?o\.?|h\.?o\.?|bo|so|ho)\s*[\)\]]/gi,'')
+                    .replace(/\s+(b\.?o\.?|s\.?o\.?|h\.?o\.?)$/gi,'').trim();
+    const norm=clean.toLowerCase();
+    if(D[norm])return D[norm];
+    const parts=await Promise.all(clean.split(/\s+/).filter(Boolean).map(w=>gtr(w)));
+    return parts.join(' ');
+  }
+
+  function ss(m,c){st.textContent=m;st.className='pinstatus '+(c||'');}
+  function clearG(){vopts=[];vI.value='';vL.innerHTML='';vL.classList.remove('open');tI.value='';dI.value='';}
+
+  pin.addEventListener('input',()=>{
+    pin.value=pin.value.replace(/\D/g,'').slice(0,6);
+    if(pin.value.length===6)lookup(pin.value);
+    else{ss('');if(!pin.value)clearG();}
+  });
+
+  async function lookup(code){
+    const id=++reqId;
+    ss('शोधत आहे…','load');clearG();
+    try{
+      const res=await fetch('https://api.postalpincode.in/pincode/'+code);
+      const data=await res.json();
+      if(id!==reqId)return;
+      const rec=data&&data[0];
+      if(!rec||rec.Status!=='Success'||!rec.PostOffice||!rec.PostOffice.length){
+        ss('पिन सापडला नाही','err');return;
+      }
+      const offices=rec.PostOffice,d=offices[0];
+      sI.value=D['maharashtra'];
+      dI.value=D[d.District.toLowerCase()]||d.District;
+      tI.value=D[(d.Block&&d.Block!=='NA'?d.Block:d.Division||'').toLowerCase()]||(d.Block&&d.Block!=='NA'?d.Block:d.Division||'');
+
+      const seen=new Set();
+      const rawO=offices.filter(o=>{if(seen.has(o.Name))return false;seen.add(o.Name);return true;});
+      vopts=rawO.map(o=>D[o.Name.toLowerCase()]||o.Name);
+      renderV('');vI.value=vopts[0]||'';pl.value=vopts[0]||dI.value;
+      if(vopts.length>1)openV();
+      ss('Google अनुवाद होत आहे…','load');
+
+      /* upgrade with Google InputTools */
+      const [gd,gt,...gv]=await Promise.all([
+        gtrPhrase(d.District),
+        gtrPhrase(d.Block&&d.Block!=='NA'?d.Block:d.Division||''),
+        ...rawO.map(o=>gtrPhrase(o.Name))
+      ]);
+      if(id!==reqId)return;
+      dI.value=gd||dI.value;
+      tI.value=gt||tI.value;
+      vopts=gv.filter(Boolean);
+      if(!vopts.length)vopts=[dI.value];
+      renderV('');vI.value=vopts[0]||'';pl.value=vopts[0]||dI.value;
+      if(vopts.length>1)openV();
+      ss((offices.length>1?offices.length+' पर्याय — ':'')+'✓ Google अनुवाद','ok');
+    }catch(e){if(id!==reqId)return;ss('नेटवर्क त्रुटी','err');}
+  }
+
+  const combo=document.getElementById('villageCombo');
+  function renderV(f){
+    const fl=f.toLowerCase();
+    const its=vopts.filter(v=>!fl||v.toLowerCase().includes(fl));
+    vL.innerHTML=its.length?its.map(v=>`<div class="ci">${v}</div>`).join(''):'<div class="ci" style="color:#999;">—</div>';
+  }
+  function openV(){if(vopts.length)vL.classList.add('open');}
+  function closeV(){vL.classList.remove('open');}
+  vI.addEventListener('focus',()=>{renderV('');openV();});
+  vI.addEventListener('click',e=>{e.stopPropagation();renderV('');openV();});
+  vI.addEventListener('input',()=>{renderV(vI.value);openV();pl.value=vI.value;});
+  vL.addEventListener('mousedown',e=>{
+    const it=e.target.closest('.ci');if(!it)return;
+    e.preventDefault();vI.value=it.textContent;pl.value=it.textContent;closeV();
+  });
+  document.addEventListener('click',e=>{if(!combo.contains(e.target))closeV();});
+})();
+
+/* ═══════════════════════════
+   AUTO-GROW TEXTAREAS
+═══════════════════════════ */
+document.querySelectorAll('.addr-ta,.desc-ta').forEach(ta=>{
+  function grow(){ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight,parseInt(ta.style.minHeight)||40)+'px';}
+  ta.addEventListener('input',grow);setTimeout(grow,60);
+});
+
+/* ═══════════════════════════
+   NAME → SIGNATURE MIRROR
+═══════════════════════════ */
+document.getElementById('applicant_name').addEventListener('input',function(){
+  document.getElementById('sig-name').textContent=this.value.trim()||'\u00A0';
+});
+
+/* ═══════════════════════════
+   BPL NOTE
+═══════════════════════════ */
+document.getElementById('bpl-yes').addEventListener('change',function(){
+  document.getElementById('bpl-note').style.display=this.checked?'block':'none';
+});
+
+/* ═══════════════════════════
+   CLEAR FORM
+═══════════════════════════ */
+function clearForm(){
+  if(!confirm('अर्ज रिकामा करायचा आहे का?'))return;
+  document.querySelectorAll('input[type=text],input[type=tel],textarea').forEach(el=>{
+    if(el.name==='state_display')el.value='महाराष्ट्र';
+    else if(el.name==='place')el.value='परभणी';
+    else el.value='';
+  });
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.getElementById('bpl-note').style.display='none';
+  document.getElementById('sig-name').textContent='\u00A0';
+  document.getElementById('villageList').innerHTML='';
+  document.getElementById('pinStatus').textContent='';
+  const p=n=>String(n).padStart(2,'0'),t=new Date();
+  const fd=document.getElementById('form_date');
+  if(fd)fd.value=`${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()}`;
+}
+</script>
+</body>
+</html>
